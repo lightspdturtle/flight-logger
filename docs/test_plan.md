@@ -20,3 +20,11 @@ Every test records: date, firmware version (git commit), setup photo, raw data f
 | TP-04 | | | | |
 | TP-05 | | | | |
 | TP-06 | | | | |
+
+## Predictions from analysis
+Made before any hardware, in `analysis/altitude_error.md`. Compare each result with its prediction.
+
+| Test | Predicted | Conditions to record |
+|---|---|---|
+| TP-01 | Error about 0.27 m on a 10 m climb (bad case 0.62 m): pass | Stairwell air temperature; hold the logger at the same height on each floor; average the last 20 s at each level |
+| TP-02 | Under 0.2 m from the sensor; weather adds 0.23 m at 0.5 hPa per 3 h, 0.69 m at 1.5 | Nearest weather station's pressure tendency and its start and end pressure; run only under 1 hPa per 3 h; power on 5 minutes before starting |

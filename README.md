@@ -13,11 +13,13 @@ Week 1: altitude from the air-pressure sensor. Code builds and unit tests pass; 
 - `docs/requirements.md`: what it must do
 - `docs/test_plan.md`: how each requirement is proven, and the results
 - `docs/parts.md`: every part, where it came from, and its status
+- `docs/analysis/altitude_error.md`: error budget that predicts the altitude test results, with datasheet sources
 - `src/main.cpp`: firmware
 - `platformio.ini`: board and library settings
 - `lib/altitude/altitude.h`: altitude math, kept separate so it can be unit-tested
 - `test/`: unit tests, run on a computer with `pio test -e native`
 - `tools/check_log.py`: checks a log file against the logging requirements (TP-04)
+- `tools/error_budget.py`: computes every number in the error budget
 - `.github/workflows/build.yml`: builds the firmware and runs all unit tests on every push
 
 ## Hardware (planned)

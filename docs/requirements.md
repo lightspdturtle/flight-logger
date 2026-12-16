@@ -8,8 +8,8 @@ Verification methods: **T** = Test, **I** = Inspection, **A** = Analysis.
 | ID | Requirement | Verify | Test |
 |---|---|---|---|
 | FL-REQ-001 | Measures altitude relative to the starting point. | T | TP-01 |
-| FL-REQ-002 | Relative altitude is accurate to within 1.0 m over a 3 to 10 m height change. | T | TP-01 |
-| FL-REQ-003 | Altitude reading drifts less than 1.0 m over 10 minutes while sitting still. | T | TP-02 |
+| FL-REQ-002 | Relative altitude is accurate to within 1.0 m over a 3 to 10 m height change. | T, A | TP-01 |
+| FL-REQ-003 | Altitude reading drifts less than 1.0 m over 10 minutes while sitting still. | T, A | TP-02 |
 | FL-REQ-004 | Measures acceleration on 3 axes, range at least ±16 g. | T, I | TP-03 |
 | FL-REQ-005 | Measures rotation rate on 3 axes. | T | TP-03 |
 | FL-REQ-006 | Records GPS position and time when a signal is available. | T | TP-05 |
@@ -32,3 +32,9 @@ Verification methods: **T** = Test, **I** = Inspection, **A** = Analysis.
 ## Open questions
 - Which vehicle (rocket, drone or car) sets the final g-range and weight limits? Decide by week 4.
 - Whether 50 per second is fast enough for a rocket launch. Rockets may need 100 or more.
+- FL-REQ-003 mixes sensor drift with weather changes, so it can fail on a stormy day with a perfect sensor. Keep it and test on calm days, or reword it to remove the outdoor pressure change. See `analysis/altitude_error.md`.
+
+
+
+## Analyses
+- `analysis/altitude_error.md`: error budget for FL-REQ-002 and FL-REQ-003; predicts TP-01 and TP-02 before hardware.
