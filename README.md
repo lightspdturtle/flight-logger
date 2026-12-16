@@ -1,0 +1,32 @@
+# Flight Logger
+
+[![Build firmware](https://github.com/lightspdturtle/flight-logger/actions/workflows/build.yml/badge.svg)](https://github.com/lightspdturtle/flight-logger/actions/workflows/build.yml)
+
+A small flight data logger: altitude, motion and GPS, saved to an SD card, with every requirement verified by a test.
+
+Built with Claude Code to my design.
+
+## Status
+Week 1: altitude from the air-pressure sensor. Code written; hardware not yet bought.
+
+## Files
+- `docs/requirements.md`: what it must do
+- `docs/test_plan.md`: how each requirement is proven, and the results
+- `src/main.cpp`: firmware
+- `platformio.ini`: board and library settings
+- `.github/workflows/build.yml`: builds the firmware on every push
+
+## Hardware (planned)
+| Part | Model |
+|---|---|
+| Board | Adafruit ESP32-S3 Feather |
+| Air pressure | BMP390 (STEMMA QT) |
+| Motion | LSM6DSOX (STEMMA QT) |
+| GPS | u-blox M10 |
+| Storage and clock | Adalogger FeatherWing (microSD plus real-time clock) |
+
+Sensors plug in with STEMMA QT cables.
+
+## Build and run
+1. Open this folder in VS Code with the PlatformIO extension.
+2. Plug in the board and click **Upload**, then **Monitor**.
