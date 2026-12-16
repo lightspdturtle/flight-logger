@@ -5,7 +5,7 @@ Every test records: date, firmware version (git commit), setup photo, raw data f
 | Test | Covers | Method | Pass if |
 |---|---|---|---|
 | TP-01 Stair test | FL-REQ-001, 002 | Measure stair height with a tape measure. Start at the bottom, wait 30 s, carry the logger up, wait 30 s. Repeat 5 times. | Average error ≤ 1.0 m on every run |
-| TP-02 Still drift | FL-REQ-003 | Leave on a table indoors for 10 minutes. | Altitude stays within ±1.0 m |
+| TP-02 Still drift | FL-REQ-003 | Leave on a table indoors for 10 minutes. Remove the weather as described under "TP-02 weather correction". | Corrected altitude stays within ±1.0 m |
 | TP-03 Tilt and spin | FL-REQ-004, 005 | Lay flat on each of 6 sides; each should read about 1 g on one axis. Rotate slowly by a known 90°. | Within 0.05 g of 1 g; rotation within 5° |
 | TP-04 Long log | FL-REQ-010 to 012, 014 | Log for 30 minutes, then run `python tools/check_log.py LOGFILE`. | Rate ≥ 50 per second, no gap > 100 ms |
 | TP-05 GPS loss | FL-REQ-006, 013 | Walk outside, then indoors, then back out. | GPS fields blank indoors, sensor data never stops |
@@ -27,4 +27,16 @@ Made before any hardware, in `analysis/altitude_error.md`. Compare each result w
 | Test | Predicted | Conditions to record |
 |---|---|---|
 | TP-01 | Error about 0.27 m on a 10 m climb (bad case 0.62 m): pass | Stairwell air temperature; hold the logger at the same height on each floor; average the last 20 s at each level |
-| TP-02 | Under 0.2 m from the sensor; weather adds 0.23 m at 0.5 hPa per 3 h, 0.69 m at 1.5 | Nearest weather station's pressure tendency and its start and end pressure; run only under 1 hPa per 3 h; power on 5 minutes before starting |
+| TP-02 | Under 0.2 m after the weather correction; the correction itself adds about 0.02 m | Station name, its 3-hour pressure tendency and report time; power on 5 minutes before starting |
+
+## TP-02 weather correction
+Outdoor pressure changes with the weather, and the logger reads that as climbing or sinking. TP-02 takes it out, the way pilots set their altimeter to the local pressure.
+
+1. Before starting, look up the nearest airport weather station's 3-hour pressure tendency in hPa, for example on aviationweather.gov (the METAR remark `5appp`; `ppp` is tenths of hPa, and `a` = 0 to 3 means rising, 5 to 8 falling). Record the station, the report time and the tendency. Rising is positive.
+2. Skip the test if the tendency is 3 hPa per 3 h or more. A front is passing and the change is not steady enough to remove.
+3. Power the logger on, wait 5 minutes, then log for 10 minutes.
+4. Corrected altitude at time t (minutes from the start) = logged altitude + 0.0463 × tendency × t.
+
+Example: tendency +1.5 hPa per 3 h. After 10 minutes the weather alone makes the logger read 0.69 m low, and the correction adds 0.0463 × 1.5 × 10 = 0.69 m back.
+
+Why the tendency and not the station's start and end pressure: stations report hourly, rounded to 0.1 hPa. That rounding alone is up to 0.83 m of altitude. The tendency spreads the same 0.1 hPa rounding over 3 hours, which leaves about 0.02 m over 10 minutes. The derivation is in `analysis/altitude_error.md`.

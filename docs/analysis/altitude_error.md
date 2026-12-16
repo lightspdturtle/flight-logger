@@ -7,13 +7,13 @@ Every number here comes from `python tools/error_budget.py`. Change an assumptio
 ## Question
 Will the BMP581, with the firmware settings in `src/main.cpp`, meet:
 - **FL-REQ-002**: relative altitude within 1.0 m over a 3 to 10 m height change (TP-01, stair test), and
-- **FL-REQ-003**: drift under 1.0 m over 10 minutes sitting still (TP-02)?
+- **FL-REQ-003**: drift under 1.0 m over 10 minutes sitting still (TP-02)? (Since reworded: see "Decision" below.)
 
 ## Answer
 | Requirement | Predicted error, typical | Predicted error, bad case | Prediction |
 |---|---|---|---|
 | FL-REQ-002 (TP-01) | 0.27 m | 0.62 m (root-sum-square) | **Pass**, with margin |
-| FL-REQ-003 (TP-02) | 0.70 m | 2.78 m | **Pass only on a calm day.** The weather, not the sensor, decides it |
+| FL-REQ-003 (TP-02) | 0.70 m | 2.78 m | **Pass only on a calm day** as first written. The weather, not the sensor, decided it. After the rewording: under 0.21 m, **pass** |
 
 The sensor itself is not the problem. The biggest errors come from the air:
 - **TP-01:** the altitude formula assumes 15 °C air. Indoors at 22 °C it reads about 2.4 % short, which is 0.24 m on a 10 m climb.
@@ -76,15 +76,20 @@ Without the weather term, the sensor's own drift is at most 0.21 m (root-sum-squ
 
 ## What this changes
 **Test procedure (no decision needed, just better tests):**
-1. **TP-02:** before starting, look up the nearest airport weather station's 3-hour pressure tendency, for example on aviationweather.gov. Run the test only when it is under 1 hPa per 3 h. Write the station's pressure at the start and end into the results, so the weather's share of any drift is on record.
+1. **TP-02:** remove the weather using the nearest airport weather station's 3-hour pressure tendency (procedure in `test_plan.md`, "TP-02 weather correction").
 2. **TP-02:** leave the logger powered for 5 minutes before the 10 minutes start, so it warms up before the baseline is taken.
 3. **TP-01:** hold the logger at the same height above each floor, for example by resting it on the step itself. Use the average of the last 20 seconds at each level rather than a single reading. Write down the stairwell air temperature.
 
-**Open decision for Light:** FL-REQ-003 as written mixes the sensor's drift with the weather, so whether it passes depends on the day. Two options:
-- (a) Keep the wording and run TP-02 only on calm days, as above.
-- (b) Reword it to "Altitude reading drifts less than 1.0 m over 10 minutes while sitting still, after removing the change in outdoor pressure". The weather station's start and end pressure gives that correction.
+**Decision (2026-12-16): FL-REQ-003 reworded (option b).** As first written it mixed the sensor's drift with the weather, so whether it passed depended on the day. No barometer can tell a weather change from a climb. Aircraft handle this by setting the altimeter to the local pressure (QNH). FL-REQ-003 now reads "after removing the change in outdoor pressure", and TP-02 removes it. The other option, keeping the wording and testing only on calm days, was rejected: a test that a good device can fail on a bad day does not show the device works. The bar is not lower. The sensor's own share, at most 0.21 m, is still held to 1.0 m.
 
-(b) is the more honest requirement. (a) needs no change.
+**How the weather is removed.** One hPa per 3 h is 100 Pa / 10,800 s = 0.00926 Pa/s, which at 0.0833 m/Pa is 0.0463 m per minute. So corrected altitude = logged altitude + 0.0463 × tendency × minutes, with rising pressure positive.
+
+| Reference | Resolution | Altitude error over 10 minutes |
+|---|---|---|
+| Station pressure at start and end (hourly, 0.1 hPa) | ±0.05 hPa at each end | up to 0.83 m: too coarse |
+| Station 3-hour tendency (0.1 hPa per 3 h) | ±0.05 hPa per 3 h | 0.05 / 18 hPa = 0.28 Pa = **0.023 m** |
+
+The tendency assumes the pressure changes steadily over the 10 minutes. That holds on ordinary days, not when a front passes, so TP-02 is skipped at 3 hPa per 3 h or more. The station is a few miles away; the weather trend is the same over that distance, though the absolute pressure is not, which is why only the trend is used.
 
 **Firmware (later):**
 - Using the measured temperature in the altitude formula would remove most of the largest TP-01 term. The firmware already reads the temperature.
