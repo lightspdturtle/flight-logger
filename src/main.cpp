@@ -6,6 +6,7 @@
 #include <Wire.h>
 #include <Adafruit_BMP3XX.h>
 #include <math.h>
+#include <altitude.h>
 
 // I2C: the sensor plugs into the Feather's STEMMA QT port. The board
 // definition supplies its pins (SDA and SCL), so Wire.begin() needs no pin numbers.
@@ -15,16 +16,6 @@ constexpr uint32_t PRINT_INTERVAL_MS = 100;
 
 Adafruit_BMP3XX bmp;
 float groundPressurePa = 0;  // average pressure at the starting point
-
-// Returns altitude in meters relative to the starting point,
-// given the current pressure and the pressure measured at the start (both in pascals).
-float relativeAltitudeM(float pressurePa, float referencePa) {
-  // Standard atmosphere formula. Using the starting pressure as the reference
-  // (instead of sea-level pressure) gives height above the start, and cancels
-  // out the daily weather change in sea-level pressure.
-  if (pressurePa <= 0 || referencePa <= 0) return NAN;  // bad reading
-  return 44330.0f * (1.0f - powf(pressurePa / referencePa, 1.0f / 5.255f));
-}
 
 void setup() {
   Serial.begin(115200);

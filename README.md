@@ -14,7 +14,9 @@ Week 1: altitude from the air-pressure sensor. Code written; hardware not yet bo
 - `docs/test_plan.md`: how each requirement is proven, and the results
 - `src/main.cpp`: firmware
 - `platformio.ini`: board and library settings
-- `.github/workflows/build.yml`: builds the firmware on every push
+- `lib/altitude/altitude.h`: altitude math, kept separate so it can be unit-tested
+- `test/`: unit tests, run on a computer with `pio test -e native`
+- `.github/workflows/build.yml`: builds the firmware and runs the unit tests on every push
 
 ## Hardware (planned)
 | Part | Model |
