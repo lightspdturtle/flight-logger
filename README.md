@@ -7,11 +7,12 @@ A small flight data logger: altitude, motion and GPS, saved to an SD card, with 
 Built with Claude Code to my design.
 
 ## Status
-Week 1: altitude from the air-pressure sensor. Code written; hardware not yet bought.
+Week 1: altitude from the air-pressure sensor. Code builds and unit tests pass; parts ordered 2026-12-15.
 
 ## Files
 - `docs/requirements.md`: what it must do
 - `docs/test_plan.md`: how each requirement is proven, and the results
+- `docs/parts.md`: every part, where it came from, and its status
 - `src/main.cpp`: firmware
 - `platformio.ini`: board and library settings
 - `lib/altitude/altitude.h`: altitude math, kept separate so it can be unit-tested
