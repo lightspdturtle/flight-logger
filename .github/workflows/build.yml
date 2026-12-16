@@ -24,3 +24,5 @@ jobs:
         run: pio run -e feather_s3
       - name: Unit tests
         run: pio test -e native
+      - name: Log checker tests
+        run: python -m unittest discover -s tools -v

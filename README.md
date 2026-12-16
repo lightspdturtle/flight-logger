@@ -17,7 +17,8 @@ Week 1: altitude from the air-pressure sensor. Code builds and unit tests pass; 
 - `platformio.ini`: board and library settings
 - `lib/altitude/altitude.h`: altitude math, kept separate so it can be unit-tested
 - `test/`: unit tests, run on a computer with `pio test -e native`
-- `.github/workflows/build.yml`: builds the firmware and runs the unit tests on every push
+- `tools/check_log.py`: checks a log file against the logging requirements (TP-04)
+- `.github/workflows/build.yml`: builds the firmware and runs all unit tests on every push
 
 ## Hardware (planned)
 | Part | Model |
