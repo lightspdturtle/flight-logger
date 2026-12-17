@@ -12,6 +12,6 @@ Every part used in the build, where it came from, and its status. Updated when p
 | SparkFun SAM-M10Q GPS (Qwiic) | SparkFun GPS-21834 | SparkFun | GPS | Ordered 2026-12-15 |
 | Adalogger FeatherWing (microSD plus real-time clock) | Adafruit 2922 | Adafruit | Logging | Ordered 2026-12-15 |
 | Feather stacking headers | Adafruit 2830 | | Logging | Not ordered yet |
-| microSD card, 32 GB or less (FAT32) | any | | Logging | Not ordered yet |
+| microSD card, 32 GB or less (FAT32) | any | | Logging | Ordered by 2026-12-16 |
 
 Substitutions are recorded in the README's "Design changes" table.
