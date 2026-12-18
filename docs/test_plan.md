@@ -2,7 +2,7 @@
 
 Every test records: date, firmware version (git commit), setup photo, raw data file, and pass or fail.
 
-Order: bench and walking tests (TP-01 to TP-06), then the car drive (TP-07), then the rocket flight (TP-08). Each stage must pass before the next, so the logger only flies once it has worked on the ground.
+Order: bench and walking tests (TP-01 to TP-06), then the car drive (TP-07), then the drone flight (TP-08), then the optional rocket flight (TP-09). Each stage must pass before the next, so the logger only flies once it has worked on the ground.
 
 | Test | Covers | Method | Pass if |
 |---|---|---|---|
@@ -13,7 +13,8 @@ Order: bench and walking tests (TP-01 to TP-06), then the car drive (TP-07), the
 | TP-05 GPS loss | FL-REQ-006, 013 | Walk outside, then indoors, then back out. | GPS fields blank indoors, sensor data never stops |
 | TP-06 Battery and weight | FL-REQ-020, 021 | Full charge, log until it stops. Weigh on a kitchen scale. | ≥ 60 minutes, < 100 g |
 | TP-07 Car drive | FL-REQ-006, 011, 013 | Secure the logger in the car with a view of the sky. Drive at least 30 minutes on a route with a hill and a tunnel or parking garage. Run `python tools/check_log.py LOGFILE`. Compare the altitude change over the hill with a map's elevation. | Checker passes; GPS track matches the route; sensor data continues while GPS is lost |
-| TP-08 Rocket flight | FL-REQ-007, 010, 015, 022, 023 | Before flight: check the payload bay vents, simulate the flight in OpenRocket and write down the predicted peak altitude. Fly at a club launch. Run `python tools/check_log.py LOGFILE --min-duration-s 60`. | Log covers pad to landing with no gap > 100 ms; peak altitude recorded; logger works after landing. The peak altitude is compared with the OpenRocket prediction and reported, but that comparison is not pass or fail: it tests the simulation as much as the logger |
+| TP-08 Drone flight | FL-REQ-007, 010, 015, 023, 024 | The drone's owner flies and is responsible for the rules and the site. Before flight: weigh the logger, mount it under the drone in a foam-filled case with a backup tether, clear of the camera, sensors and propellers. Flight: 30 s on the ground, climb to about 30 m, hover 60 s, climb to about 60 m, hover 60 s, descend and land, 30 s on the ground. Afterwards export the drone's flight log and run `python tools/check_log.py LOGFILE --min-duration-s 60`. | Checker passes; peak altitude and both hover altitudes recorded; logger works after landing. The logger's hover altitudes are compared with the drone's own log and reported, but that comparison is not pass or fail: the drone's altitude has its own error |
+| TP-09 Rocket flight (optional) | FL-REQ-007, 010, 015, 022, 023, 024 | Before flight: check the payload bay vents, simulate the flight in OpenRocket and write down the predicted peak altitude. Fly at a club launch, in Light's own rocket or a club member's. Run `python tools/check_log.py LOGFILE --min-duration-s 60`. | Log covers pad to landing with no gap > 100 ms; peak altitude recorded; logger works after landing. The peak altitude is compared with the OpenRocket prediction and reported, but that comparison is not pass or fail: it tests the simulation as much as the logger |
 
 ## Results
 | Test | Date | Commit | Result | Notes |
@@ -26,6 +27,7 @@ Order: bench and walking tests (TP-01 to TP-06), then the car drive (TP-07), the
 | TP-06 | | | | |
 | TP-07 | | | | |
 | TP-08 | | | | |
+| TP-09 | | | | |
 
 ## Predictions from analysis
 Made before any hardware, in `analysis/altitude_error.md`. Compare each result with its prediction.
