@@ -42,3 +42,4 @@ Sensors plug in with STEMMA QT cables.
 |---|---|---|
 | 2026-12-15 | Board: ESP32-S3 DevKitC to Adafruit ESP32-S3 Feather | Shares one core board with a second project; STEMMA QT port for plug-in sensors |
 | 2026-12-15 | Pressure sensor: BMP390 to BMP581 | BMP390 out of stock at every distributor checked. BMP581 is Bosch's newer part with lower noise and data rates up to 240 Hz, which leaves room if the vehicle turns out to be a rocket. Only the sensor-reading code changed; the altitude math and its unit tests did not. |
+| 2026-12-17 | Vehicle: model rocket, with car tests first | Real flight phases, and a peak altitude that can be predicted in OpenRocket and then measured. Logging rate rises from 50 to 100 per second because the boost lasts only 1 to 2 seconds. Details in `docs/requirements.md` under Decisions. |

@@ -2,14 +2,18 @@
 
 Every test records: date, firmware version (git commit), setup photo, raw data file, and pass or fail.
 
+Order: bench and walking tests (TP-01 to TP-06), then the car drive (TP-07), then the rocket flight (TP-08). Each stage must pass before the next, so the logger only flies once it has worked on the ground.
+
 | Test | Covers | Method | Pass if |
 |---|---|---|---|
 | TP-01 Stair test | FL-REQ-001, 002 | Measure stair height with a tape measure. Start at the bottom, wait 30 s, carry the logger up, wait 30 s. Repeat 5 times. | Average error ≤ 1.0 m on every run |
 | TP-02 Still drift | FL-REQ-003 | Leave on a table indoors for 10 minutes. Remove the weather as described under "TP-02 weather correction". | Corrected altitude stays within ±1.0 m |
 | TP-03 Tilt and spin | FL-REQ-004, 005 | Lay flat on each of 6 sides; each should read about 1 g on one axis. Rotate slowly by a known 90°. | Within 0.05 g of 1 g; rotation within 5° |
-| TP-04 Long log | FL-REQ-010 to 012, 014 | Log for 30 minutes, then run `python tools/check_log.py LOGFILE`. | Rate ≥ 50 per second, no gap > 100 ms |
+| TP-04 Long log | FL-REQ-010 to 012, 014 | Log for 30 minutes, then run `python tools/check_log.py LOGFILE`. | Rate ≥ 100 per second, no gap > 100 ms |
 | TP-05 GPS loss | FL-REQ-006, 013 | Walk outside, then indoors, then back out. | GPS fields blank indoors, sensor data never stops |
 | TP-06 Battery and weight | FL-REQ-020, 021 | Full charge, log until it stops. Weigh on a kitchen scale. | ≥ 60 minutes, < 100 g |
+| TP-07 Car drive | FL-REQ-006, 011, 013 | Secure the logger in the car with a view of the sky. Drive at least 30 minutes on a route with a hill and a tunnel or parking garage. Run `python tools/check_log.py LOGFILE`. Compare the altitude change over the hill with a map's elevation. | Checker passes; GPS track matches the route; sensor data continues while GPS is lost |
+| TP-08 Rocket flight | FL-REQ-007, 010, 015, 022, 023 | Before flight: check the payload bay vents, simulate the flight in OpenRocket and write down the predicted peak altitude. Fly at a club launch. Run `python tools/check_log.py LOGFILE --min-duration-s 60`. | Log covers pad to landing with no gap > 100 ms; peak altitude recorded; logger works after landing. The peak altitude is compared with the OpenRocket prediction and reported, but that comparison is not pass or fail: it tests the simulation as much as the logger |
 
 ## Results
 | Test | Date | Commit | Result | Notes |
@@ -20,6 +24,8 @@ Every test records: date, firmware version (git commit), setup photo, raw data f
 | TP-04 | | | | |
 | TP-05 | | | | |
 | TP-06 | | | | |
+| TP-07 | | | | |
+| TP-08 | | | | |
 
 ## Predictions from analysis
 Made before any hardware, in `analysis/altitude_error.md`. Compare each result with its prediction.

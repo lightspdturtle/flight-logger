@@ -1,7 +1,7 @@
 """Check a Flight Logger CSV log against the logging requirements (test TP-04).
 
 Usage:
-    python tools/check_log.py LOGFILE [--min-rate 50] [--max-gap-ms 100]
+    python tools/check_log.py LOGFILE [--min-rate 100] [--max-gap-ms 100]
                                       [--min-duration-s 1800] [--json]
 
 Checks:
@@ -96,7 +96,7 @@ def longest_gap(times):
     return gap, at
 
 
-def check(path, min_rate=50, max_gap_ms=100, min_duration_s=1800):
+def check(path, min_rate=100, max_gap_ms=100, min_duration_s=1800):
     """Runs every check and returns a result dictionary."""
     valid, errors, problems = read_log(path)
     duration_ms = valid[-1] - valid[0] if len(valid) > 1 else 0
@@ -138,7 +138,7 @@ def check(path, min_rate=50, max_gap_ms=100, min_duration_s=1800):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Check a Flight Logger log (TP-04).")
     parser.add_argument("logfile")
-    parser.add_argument("--min-rate", type=int, default=50)
+    parser.add_argument("--min-rate", type=int, default=100)
     parser.add_argument("--max-gap-ms", type=int, default=100)
     parser.add_argument("--min-duration-s", type=int, default=1800)
     parser.add_argument("--json", action="store_true", help="print the result as JSON")
